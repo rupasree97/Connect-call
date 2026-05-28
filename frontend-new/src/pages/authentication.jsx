@@ -24,10 +24,9 @@ const defaultTheme = createTheme();
 export default function Authentication() {
 
     
-
-    const [username, setUsername] = React.useState();
-    const [password, setPassword] = React.useState();
-    const [name, setName] = React.useState();
+const [username, setUsername] = React.useState("");
+const [password, setPassword] = React.useState("");
+const [name, setName] = React.useState("");
     const [error, setError] = React.useState();
     const [message, setMessage] = React.useState();
 
@@ -39,31 +38,24 @@ export default function Authentication() {
 
     const { handleRegister, handleLogin } = React.useContext(AuthContext);
 
-    let handleAuth = async () => {
-        try {
-            if (formState === 0) {
-
-                let result = await handleLogin(username, password)
-
-
-            }
-            if (formState === 1) {
-                let result = await handleRegister(name, username, password);
-                console.log(result);
-                setUsername("");
-                setMessage(result);
-                setOpen(true);
-                setError("")
-                setFormState(0)
-                setPassword("")
-            }
-        } catch (err) {
-
-            console.log(err);
-            let message = (err.response.data.message);
-            setError(message);
+   let handleAuth = async () => {
+    try {
+        if (formState === 0) {
+            await handleLogin(username, password);
+        } else {
+            let result = await handleRegister(name, username, password);
+            setUsername("");
+            setMessage(result);
+            setOpen(true);
+            setError("");
+            setFormState(0);
+            setPassword("");
         }
+    } catch (err) {
+        let message = err?.response?.data?.message || "Something went wrong";
+        setError(message);
     }
+};
 
 
     return (
