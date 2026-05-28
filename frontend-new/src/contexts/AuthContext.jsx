@@ -8,7 +8,7 @@ import server from "../environment";
 export const AuthContext = createContext({});
 
 const client = axios.create({
-    baseURL: `${server}api/v1/users`
+    baseURL: `${server}/api/v1/users`
 })
 
 
@@ -58,19 +58,19 @@ export const AuthProvider = ({ children }) => {
         }
     }
 
-    const getHistoryOfUser = async () => {
-        try {
-            let request = await client.get("/get_all_activity", {
-                params: {
-                    token: localStorage.getItem("token")
-                }
-            });
-            return request.data
-        } catch
-         (err) {
-            throw err;
-        }
+   const getHistoryOfUser = async () => {
+    try {
+        let request = await client.get("/get_all_activity", {
+            headers: {
+                Authorization: `Bearer ${localStorage.getItem("token")}`
+            }
+        });
+
+        return request.data;
+    } catch (err) {
+        throw err;
     }
+};
 
     const addToUserHistory = async (meetingCode) => {
         try {
