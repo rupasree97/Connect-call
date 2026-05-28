@@ -58,11 +58,11 @@ export const AuthProvider = ({ children }) => {
         }
     }
 
-   const getHistoryOfUser = async () => {
+ const getHistoryOfUser = async () => {
     try {
         let request = await client.get("/get_all_activity", {
-            headers: {
-                Authorization: `Bearer ${localStorage.getItem("token")}`
+            params: {
+                token: localStorage.getItem("token")
             }
         });
 
